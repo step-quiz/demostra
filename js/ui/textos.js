@@ -35,7 +35,7 @@
         },
         tipus: { directa: 'demostració directa', induccio: 'per inducció', absurd: 'per reducció a l’absurd' },
         tots: 'Tots',
-        esglaons: { veure: 'Veure', ordenar: 'Ordenar', escriure: 'Escriure' },
+        esglaons: { veure: 'Veure', muntar: 'Munta-ho', ordenar: 'Ordenar', escriure: 'Escriure' },
         noTrobat: 'Aquest teorema no existeix.',
         tornaLlista: 'Tots els teoremes',
 
@@ -49,6 +49,19 @@
         pasDe: (i, n) => `Pas ${i} de ${n}`,
         veureFet: 'Ara prova d’ordenar la demostració.',
         anarAOrdenar: 'Ordena-la →',
+        veureFetMuntar: 'Ara munta-ho tu, amb les peces.',
+        anarAMuntar: 'Munta-ho →',
+
+        // Munta-ho
+        teclatMuntar:
+            'Arrossega una peça; toca-la sense moure-la i gira. Teclat: Tab tria una peça, les fletxes la mouen, R la gira, Ctrl+Z desfà.',
+        pecaDe: (i, n) => `Peça ${i} de ${n}`,
+        desfes: 'Desfés',
+        refes: 'Refés',
+        mostraMho: 'Mostra-m’ho',
+        muntarFet: 'Fet!',
+        muntarMostrat: 'Així és com es fa. Torna a començar i prova-ho tu.',
+        ordenaLa: 'Ara ordena la demostració →',
 
         // Ordenar
         nivells: {

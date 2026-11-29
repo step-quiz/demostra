@@ -74,11 +74,11 @@ suite('1. Fitxers citats i ordre dels scripts');
         'js/motor/text.js js/ui/textos.js js/ui/comu.js js/ui/index.js'
     );
     eq(
-        'teorema.html: … → motors → textos → comu → ordenar → teorema',
+        'teorema.html: … → motors (amb les peces) → textos → comu → gest → peces-svg → ordenar → muntar → teorema',
         scripts('teorema.html')
             .filter(x => !x.startsWith('data/') && !x.startsWith('vendor/'))
             .join(' '),
-        'js/motor/atzar.js js/motor/text.js js/motor/blocs.js js/motor/figures.js js/ui/textos.js js/ui/comu.js js/ui/ordenar.js js/ui/teorema.js'
+        'js/motor/atzar.js js/motor/text.js js/motor/blocs.js js/motor/figures.js js/motor/peces.js js/ui/textos.js js/ui/comu.js js/ui/gest.js js/ui/peces-svg.js js/ui/ordenar.js js/ui/muntar.js js/ui/teorema.js'
     );
     ok(
         'KaTeX és local (vendor/) amb la llicència',

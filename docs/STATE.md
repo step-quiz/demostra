@@ -51,7 +51,29 @@ Spec: [`SPEC.md`](SPEC.md). Where they disagree, this file wins. Mathematical re
   the page still scrolls on phones. Tap-tap uses insertion slots («Posa-la aquí»).
 - **Origin of code**: Parsons ideas from `pycat/curs/activitats.js` (`initParsons`); hint ladder from
   `geom/js/ui/detall.js`. Both noted in the file headers; no runtime dependency.
-- **Storage**: `demostra:v1:fet` (`{ id: { veure, ordenar: max level, escriure } }`), `demostra:v1:pistes`.
+- **Storage**: `demostra:v1:fet` (`{ id: { veure, muntar, ordenar: max level, escriure } }`), `demostra:v1:pistes`,
+  `demostra:v1:gest` (`'1'` once the Munta-ho hand hint has been shown in this browser).
+
+## «Munta-ho» rung (2026-11-29, user-approved item M1 of the Polypad/Mathigon review)
+
+- **What**: an optional rung between Veure and Ordenar where the student builds the proof without words with pieces
+  (drag, tap to rotate 90°, keyboard). Present only when `data/teoremes/<id>.js` has `muntar`; tabs are numbered in
+  the order they appear (3 or 4 rungs). Hash `#muntar`. Currently: `pitagores`, `quadrat-suma`, `senars`, `gauss`,
+  `diferencia-quadrats`.
+- **Shared engine** (step-quiz-commons, synced daily by `.github/workflows/comuns.yml`, never edited here):
+  `js/motor/peces.js` (pure: snapping, overlap, `compara` validation), `js/ui/peces-svg.js` (board),
+  `js/ui/gest.js` (hand hint), `css/peces.css`. Spec: `step-quiz-commons/docs/PECES.md`. Colours are themed in
+  `css/demostra.css` with the Veure figure tokens (`--f-a…--f-d`), so dark mode works.
+- **Data** (`muntar`): `consigna`, `caixa [x0,y0,x1,y1]`, `contorn` (polygons drawn under the pieces), `peces` and
+  `solucio` (same order; `{ forma | cel, classe }`, world coordinates, grid units, y up), `objectius` (list of
+  regions; solved ⇔ pieces fill one exactly), `fet`. Puzzle sizes are fixed small integers (e.g. a = 3, b = 4),
+  stated in the `consigna`.
+- **Verdict** (decision D3 in commons): «Fet!» + the theorem sentence; never numbers/tolerances. «Mostra-m'ho»
+  animates to `solucio` and shows the sentence as info, but does not mark the rung as done.
+- **Tests** (`tests/teoremes.test.js` §6): start inside the box, on the grid, no overlaps, not solved; solution solves
+  an objective; each solution piece = its start piece rotated by a multiple of 90° and translated (no mirror needed);
+  piece area = objective area; known colour classes. Pointer interaction is checked with Playwright (manual).
+- **Review**: the five puzzles are «pendent de revisió» in `REVISIO.md`.
 
 ## Acceptance criteria (spec §9.7)
 

@@ -3,7 +3,7 @@
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: js/ui/index.js
  * ROL: La llista de teoremes (index.html), agrupats per curs, amb un filtre per
- *      curs i els esglaons fets (Veure, Ordenar, Escriure) de cada teorema.
+ *      curs i els esglaons fets (Veure, Munta-ho si n'hi ha, Ordenar, Escriure) de cada teorema.
  * ARQUITECTURA: Script clàssic. El filtre va a l'adreça (index.html#3ESO).
  * DEPENDÈNCIES: window.DEMOSTRA (data/teoremes/*.js), DemostraTextos, Comu
  * ============================================================================
@@ -59,13 +59,15 @@
         a.appendChild(C.element('p', t.enunciat, 'enunciat-petit'));
         var es = document.createElement('span');
         es.className = 'esglaons';
-        ['veure', 'ordenar', 'escriure'].forEach(function (k) {
-            var fet = prog && prog[k];
-            var s = document.createElement('span');
-            s.className = 'esglao' + (fet ? ' fet' : '');
-            s.textContent = T.esglaons[k] + (fet ? ' ✓' : '') + (k === 'ordenar' && fet ? ' N' + prog.ordenar : '');
-            es.appendChild(s);
-        });
+        (t.muntar ? ['veure', 'muntar', 'ordenar', 'escriure'] : ['veure', 'ordenar', 'escriure']).forEach(
+            function (k) {
+                var fet = prog && prog[k];
+                var s = document.createElement('span');
+                s.className = 'esglao' + (fet ? ' fet' : '');
+                s.textContent = T.esglaons[k] + (fet ? ' ✓' : '') + (k === 'ordenar' && fet ? ' N' + prog.ordenar : '');
+                es.appendChild(s);
+            }
+        );
         a.appendChild(es);
         li.appendChild(a);
         return li;

@@ -489,6 +489,58 @@ input:focus-visible,
     background: var(--f-fons);
 }
 
+/* Munta-ho: el taulell de peces (js/ui/peces-svg.js i css/peces.css, fitxers comuns
+   de step-quiz-commons). Aquí només els colors, amb els de les figures de Veure. */
+.marc-peces {
+    padding: 4px;
+}
+.taulell {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+}
+.taulell .peces-punt {
+    fill: var(--f-feble);
+}
+.taulell .peca {
+    fill: var(--f-a);
+    stroke: var(--f-linia);
+    stroke-width: 2px;
+}
+.taulell .peca.b {
+    fill: var(--f-b);
+}
+.taulell .peca.c {
+    fill: var(--f-c);
+}
+.taulell .peca.d {
+    fill: var(--f-d);
+}
+.taulell .peca:focus {
+    stroke: var(--primari);
+    stroke-width: 4px;
+}
+.taulell .peca.solapada {
+    stroke: var(--f-accent);
+    stroke-width: 3px;
+    stroke-dasharray: 6 4;
+}
+.muntar-contorn {
+    fill: var(--fons);
+    stroke: var(--f-linia);
+    stroke-width: 2.5px;
+    stroke-dasharray: 8 5;
+}
+.taulell .gest-dit {
+    fill: var(--primari-clar);
+    stroke: var(--primari);
+}
+.taulell .gest-anell,
+.taulell .gest-fletxa {
+    stroke: var(--primari);
+}
+
 /* Retroacció */
 .feedback .fb {
     margin: 8px 0;

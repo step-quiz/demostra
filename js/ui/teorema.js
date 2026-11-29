@@ -2,17 +2,19 @@
  * ============================================================================
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: js/ui/teorema.js
- * ROL: La pàgina d'un teorema (teorema.html?id=…#veure|ordenar|escriure): les
- *      pestanyes dels tres esglaons, «Veure» (figura amb control i panells que
+ * ROL: La pàgina d'un teorema (teorema.html?id=…#veure|muntar|ordenar|escriure):
+ *      les pestanyes dels esglaons, «Veure» (figura amb control i panells que
  *      es revelen un a un, «Prova-ho primer al paper», mode projector) i
  *      «Escriure» (guió per revisar, demostració model i pistes una a una).
- *      «Ordenar» és a js/ui/ordenar.js.
- * ARQUITECTURA: Script clàssic. Adreça: ?id=… (obligatori), #veure / #ordenar /
- *      #escriure (pestanya), ?projector=1 (Veure en gran), ?nivell=1|2|3.
+ *      «Munta-ho» (només als teoremes amb el camp muntar) és a js/ui/muntar.js;
+ *      «Ordenar», a js/ui/ordenar.js.
+ * ARQUITECTURA: Script clàssic. Adreça: ?id=… (obligatori), #veure / #muntar /
+ *      #ordenar / #escriure (pestanya), ?projector=1 (Veure en gran), ?nivell=1|2|3.
+ *      Els esglaons són 3 o 4 (amb Munta-ho) i es numeren en l'ordre en què surten.
  *      Pistes: l'escala de geom (js/ui/detall.js: es revela un nivell cada
  *      vegada), copiada i simplificada; el nombre de pistes obertes es desa per
  *      teorema a localStorage («demostra:v1:pistes»), dins de try/catch.
- * DEPENDÈNCIES: DEMOSTRA, Blocs, Figures, DemostraTextos, Comu, Ordenar
+ * DEPENDÈNCIES: DEMOSTRA, Blocs, Figures, DemostraTextos, Comu, Ordenar, Muntar
  * ============================================================================
  */
 (function () {
@@ -25,7 +27,6 @@
     var $ = function (id) {
         return document.getElementById(id);
     };
-    var ESGLAONS = ['veure', 'ordenar', 'escriure'];
     var CLAU_PISTES = 'demostra:v1:pistes';
 
     var q;
@@ -50,6 +51,9 @@
         return;
     }
 
+    var ESGLAONS = t.muntar ? ['veure', 'muntar', 'ordenar', 'escriure'] : ['veure', 'ordenar', 'escriure'];
+    $('tab-muntar').hidden = !t.muntar;
+
     // ── Capçalera ──────────────────────────────────────────────────────────
     document.title = C.pla(t.titol) + ' · Demostra-ho';
     $('etiqueta').textContent = T.cursos[t.curs] + ' · ' + T.blocs[t.bloc] + ' · ' + T.tipus[t.ordenar.tipus];
@@ -72,6 +76,7 @@
             b.textContent = i + 1 + '. ' + T.esglaons[k] + (prog[k] ? ' ✓' : '');
             $(k).hidden = k !== e;
         });
+        if (e === 'muntar') window.Muntar.mostrat();
     }
     document.querySelectorAll('.pestanya').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -126,14 +131,14 @@
             pintaPestanyes();
             var p = document.createElement('p');
             p.className = 'nota';
-            p.textContent = T.veureFet;
+            p.textContent = t.muntar ? T.veureFetMuntar : T.veureFet;
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'btn';
-            b.textContent = T.anarAOrdenar;
+            b.textContent = t.muntar ? T.anarAMuntar : T.anarAOrdenar;
             b.addEventListener('click', function () {
                 if (document.body.classList.contains('projector')) projector(false);
-                location.hash = 'ordenar';
+                location.hash = t.muntar ? 'muntar' : 'ordenar';
             });
             acc.appendChild(p);
             acc.appendChild(b);
@@ -173,6 +178,15 @@
         else if (ev.key === 'Escape') projector(false);
     });
     projector(q.get('projector') === '1');
+
+    // ── Munta-ho ───────────────────────────────────────────────────────────
+    if (t.muntar)
+        window.Muntar.munta(t, {
+            quanFet: function () {
+                C.marca(t.id, 'muntar');
+                pintaPestanyes();
+            },
+        });
 
     // ── Ordenar ────────────────────────────────────────────────────────────
     var nivell = Number(q.get('nivell'));

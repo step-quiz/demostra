@@ -2,8 +2,8 @@
  * ============================================================================
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: data/teoremes/gauss.js
- * ROL: Teorema «La suma de Gauss»: enunciat, Veure (figura i panells), Ordenar (línies,
- *      dependències, trampes), Escriure (guió) i pistes.
+ * ROL: Teorema «La suma de Gauss»: enunciat, Veure (figura i panells), Munta-ho (peces),
+ *      Ordenar (línies, dependències, trampes), Escriure (guió) i pistes.
  * ARQUITECTURA: Dades. Al navegador s'afegeix a window.DEMOSTRA; amb Node,
  *      s'exporta. Text amb fórmules entre $…$ (KaTeX). Revisió matemàtica:
  *      docs/REVISIO.md.
@@ -47,6 +47,94 @@
                 text: 'Una escala és la meitat del rectangle: $\\dfrac{n(n+1)}{2}$.',
             },
         ],
+    },
+    muntar: {
+        consigna:
+            'Aquí tens dues escales iguals, de $1 + 2 + 3 + 4$ quadrets cada una. Fes amb les dues el rectangle de $4 \\times 5$.',
+        caixa: [0, 0, 9, 9],
+        contorn: [
+            [
+                [0, 0],
+                [4, 0],
+                [4, 5],
+                [0, 5],
+            ],
+        ],
+        peces: [
+            {
+                cel: [
+                    [5, 0],
+                    [6, 0],
+                    [7, 0],
+                    [8, 0],
+                    [5, 1],
+                    [6, 1],
+                    [7, 1],
+                    [5, 2],
+                    [6, 2],
+                    [5, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                cel: [
+                    [8, 5],
+                    [7, 6],
+                    [8, 6],
+                    [6, 7],
+                    [7, 7],
+                    [8, 7],
+                    [5, 8],
+                    [6, 8],
+                    [7, 8],
+                    [8, 8],
+                ],
+                classe: 'b',
+            },
+        ],
+        objectius: [
+            [
+                [
+                    [0, 0],
+                    [4, 0],
+                    [4, 5],
+                    [0, 5],
+                ],
+            ],
+        ],
+        solucio: [
+            {
+                cel: [
+                    [0, 0],
+                    [1, 0],
+                    [2, 0],
+                    [3, 0],
+                    [1, 1],
+                    [2, 1],
+                    [3, 1],
+                    [2, 2],
+                    [3, 2],
+                    [3, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                cel: [
+                    [0, 1],
+                    [0, 2],
+                    [1, 2],
+                    [0, 3],
+                    [1, 3],
+                    [2, 3],
+                    [0, 4],
+                    [1, 4],
+                    [2, 4],
+                    [3, 4],
+                ],
+                classe: 'b',
+            },
+        ],
+        fet: 'Les dues escales fan un rectangle de $4 \\times 5$, i cada una n’és la meitat: $1 + 2 + 3 + 4 = \\dfrac{4 \\cdot 5}{2}$.',
     },
     ordenar: {
         tipus: 'directa',

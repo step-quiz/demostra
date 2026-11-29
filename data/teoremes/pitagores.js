@@ -2,8 +2,8 @@
  * ============================================================================
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: data/teoremes/pitagores.js
- * ROL: Teorema «El teorema de Pitàgores»: enunciat, Veure (figura i panells), Ordenar (línies,
- *      dependències, trampes), Escriure (guió) i pistes.
+ * ROL: Teorema «El teorema de Pitàgores»: enunciat, Veure (figura i panells), Munta-ho (peces),
+ *      Ordenar (línies, dependències, trampes), Escriure (guió) i pistes.
  * ARQUITECTURA: Dades. Al navegador s'afegeix a window.DEMOSTRA; amb Node,
  *      s'exporta. Text amb fórmules entre $…$ (KaTeX). Revisió matemàtica:
  *      docs/REVISIO.md.
@@ -47,6 +47,146 @@
                 text: 'Els dos quadrats grans i els triangles són iguals: el que queda lliure també. $c^2 = a^2 + b^2$.',
             },
         ],
+    },
+    muntar: {
+        consigna:
+            'Dins del marc hi ha quatre triangles rectangles iguals, de catets $a = 3$ i $b = 4$. El que queda lliure és el quadrat de la hipotenusa, $c^2$. Mou els triangles dins del marc perquè el que quedi lliure siguin dos quadrats.',
+        caixa: [0, 0, 11, 7],
+        contorn: [
+            [
+                [0, 0],
+                [7, 0],
+                [7, 7],
+                [0, 7],
+            ],
+        ],
+        peces: [
+            {
+                forma: [
+                    [0, 0],
+                    [4, 0],
+                    [0, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [7, 0],
+                    [7, 4],
+                    [4, 0],
+                ],
+                classe: 'b',
+            },
+            {
+                forma: [
+                    [7, 7],
+                    [3, 7],
+                    [7, 4],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [0, 7],
+                    [0, 3],
+                    [3, 7],
+                ],
+                classe: 'b',
+            },
+        ],
+        objectius: [
+            [
+                [
+                    [3, 0],
+                    [7, 0],
+                    [7, 3],
+                    [3, 3],
+                ],
+                [
+                    [0, 3],
+                    [3, 3],
+                    [3, 7],
+                    [0, 7],
+                ],
+            ],
+            [
+                [
+                    [4, 0],
+                    [7, 0],
+                    [7, 4],
+                    [4, 4],
+                ],
+                [
+                    [0, 4],
+                    [4, 4],
+                    [4, 7],
+                    [0, 7],
+                ],
+            ],
+            [
+                [
+                    [0, 0],
+                    [3, 0],
+                    [3, 4],
+                    [0, 4],
+                ],
+                [
+                    [3, 4],
+                    [7, 4],
+                    [7, 7],
+                    [3, 7],
+                ],
+            ],
+            [
+                [
+                    [0, 0],
+                    [4, 0],
+                    [4, 3],
+                    [0, 3],
+                ],
+                [
+                    [4, 3],
+                    [7, 3],
+                    [7, 7],
+                    [4, 7],
+                ],
+            ],
+        ],
+        solucio: [
+            {
+                forma: [
+                    [3, 0],
+                    [7, 0],
+                    [3, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [7, 0],
+                    [7, 3],
+                    [3, 3],
+                ],
+                classe: 'b',
+            },
+            {
+                forma: [
+                    [0, 3],
+                    [3, 3],
+                    [3, 7],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [0, 3],
+                    [3, 7],
+                    [0, 7],
+                ],
+                classe: 'b',
+            },
+        ],
+        fet: 'Ara el que queda lliure són $a^2$ i $b^2$. El marc i les peces no han canviat; per tant, el que queda lliure tampoc: $a^2 + b^2 = c^2$.',
     },
     ordenar: {
         tipus: 'directa',

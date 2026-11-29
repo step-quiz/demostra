@@ -2,8 +2,8 @@
  * ============================================================================
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: data/teoremes/quadrat-suma.js
- * ROL: Teorema «El quadrat d’una suma»: enunciat, Veure (figura i panells), Ordenar (línies,
- *      dependències, trampes), Escriure (guió) i pistes.
+ * ROL: Teorema «El quadrat d’una suma»: enunciat, Veure (figura i panells), Munta-ho (peces),
+ *      Ordenar (línies, dependències, trampes), Escriure (guió) i pistes.
  * ARQUITECTURA: Dades. Al navegador s'afegeix a window.DEMOSTRA; amb Node,
  *      s'exporta. Text amb fórmules entre $…$ (KaTeX). Revisió matemàtica:
  *      docs/REVISIO.md.
@@ -47,6 +47,106 @@
                 text: 'Per tant, $(a+b)^2 = a^2 + 2ab + b^2$. (La figura ho mostra per a $a, b > 0$; la demostració, per a tots.)',
             },
         ],
+    },
+    muntar: {
+        consigna:
+            'Fes un quadrat de costat $a + b$ (aquí $a = 3$ i $b = 2$) amb aquestes quatre peces: el quadrat $a^2$, el quadrat $b^2$ i dos rectangles de $a \\times b$.',
+        caixa: [0, 0, 9, 9],
+        contorn: [
+            [
+                [0, 0],
+                [5, 0],
+                [5, 5],
+                [0, 5],
+            ],
+        ],
+        peces: [
+            {
+                forma: [
+                    [6, 6],
+                    [9, 6],
+                    [9, 9],
+                    [6, 9],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [3, 6],
+                    [5, 6],
+                    [5, 8],
+                    [3, 8],
+                ],
+                classe: 'b',
+            },
+            {
+                forma: [
+                    [0, 6],
+                    [3, 6],
+                    [3, 8],
+                    [0, 8],
+                ],
+                classe: 'c',
+            },
+            {
+                forma: [
+                    [6, 2],
+                    [8, 2],
+                    [8, 5],
+                    [6, 5],
+                ],
+                classe: 'c',
+            },
+        ],
+        objectius: [
+            [
+                [
+                    [0, 0],
+                    [5, 0],
+                    [5, 5],
+                    [0, 5],
+                ],
+            ],
+        ],
+        solucio: [
+            {
+                forma: [
+                    [0, 0],
+                    [3, 0],
+                    [3, 3],
+                    [0, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [3, 3],
+                    [5, 3],
+                    [5, 5],
+                    [3, 5],
+                ],
+                classe: 'b',
+            },
+            {
+                forma: [
+                    [0, 3],
+                    [3, 3],
+                    [3, 5],
+                    [0, 5],
+                ],
+                classe: 'c',
+            },
+            {
+                forma: [
+                    [3, 0],
+                    [5, 0],
+                    [5, 3],
+                    [3, 3],
+                ],
+                classe: 'c',
+            },
+        ],
+        fet: 'El quadrat de costat $a + b$ és fet de $a^2$, $b^2$ i dos rectangles $ab$: $(a + b)^2 = a^2 + 2ab + b^2$.',
     },
     ordenar: {
         tipus: 'directa',

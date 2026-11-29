@@ -8,8 +8,8 @@
  *      - Les fórmules es dibuixen amb katex.render (crea el DOM i posa els
  *        estils amb CSSOM), no amb renderToString + innerHTML: així la CSP pot
  *        prohibir els atributs style en línia.
- *      - Progrés: localStorage «demostra:v1:fet» = { id: { veure, ordenar
- *        (nivell més alt fet), escriure } }, sempre dins de try/catch.
+ *      - Progrés: localStorage «demostra:v1:fet» = { id: { veure, muntar,
+ *        ordenar (nivell més alt fet), escriure } }, sempre dins de try/catch.
  * DEPENDÈNCIES: vendor/katex-0.16.11/katex.min.js (window.katex), js/motor/text.js
  * ============================================================================
  */

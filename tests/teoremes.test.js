@@ -12,6 +12,11 @@
  *   3. Text: cada fórmula entre $…$ es dibuixa amb KaTeX (throwOnError: true).
  *   4. Figures: SVG ben format per a cada n del control i cada pas.
  *   5. Escriure i pistes: guió, les sis pistes, la figura de la pista existeix.
+ *   6. Munta-ho (amb js/motor/peces.js, el motor comú): les peces de sortida
+ *      són dins de la caixa, a la xarxa i sense solapar-se, i encara no fan
+ *      cap objectiu; la solució en fa un exactament; cada peça de la solució
+ *      és la de sortida girada (múltiples de 90°) i traslladada a la xarxa;
+ *      l'àrea de les peces és la de cada objectiu.
  * ÚS: node tests/teoremes.test.js
  * ============================================================================
  */
@@ -23,6 +28,7 @@ const B = require('../js/motor/blocs.js');
 const F = require('../js/motor/figures.js');
 const Tx = require('../js/motor/text.js');
 const katex = require('../vendor/katex-0.16.11/katex.min.js');
+const P = require('../js/motor/peces.js');
 
 const DIR = path.join(__dirname, '..', 'data', 'teoremes');
 const fitxers = fs
@@ -76,6 +82,7 @@ function textos(t) {
     for (const k of ['encarrec', 'concreta', 'tanca', 'comprovacio', 'iDespres'])
         out.push([`pistes.${k}`, t.pistes[k]]);
     out.push(['pistes.figura.peu', t.pistes.figura.peu]);
+    if (t.muntar) out.push(['muntar.consigna', t.muntar.consigna], ['muntar.fet', t.muntar.fet]);
     return out;
 }
 
@@ -253,6 +260,69 @@ for (const { t } of TEOREMES) {
         p.figura.pas >= 1 && p.figura.pas <= t.veure.panells.length
     );
     ok(`${t.id}: el peu de la figura té com a molt 3 paraules`, Tx.pla(p.figura.peu).split(/\s+/).length <= 3);
+}
+
+suite('6. Munta-ho (peces)');
+{
+    const amb = TEOREMES.filter(x => x.t.muntar);
+    eq(
+        '5 teoremes tenen Munta-ho',
+        amb
+            .map(x => x.t.id)
+            .sort()
+            .join(' '),
+        'diferencia-quadrats gauss pitagores quadrat-suma senars'
+    );
+    const forma = p => (p.cel ? P.FORMES.poliomino(p.cel) : p.forma);
+    const peces = l => l.map((p, i) => P.peca(forma(p), { id: 'p' + i }));
+    const aXarxa = p => P.vertexs(p).every(v => Number.isInteger(v[0]) && Number.isInteger(v[1]));
+    /** La peça b és la peça a girada 0, 90, 180 o 270° i traslladada. */
+    const congruent = (a, b) =>
+        [0, 90, 180, 270].some(g => {
+            const q = P.copia(a);
+            P.gira(q, g);
+            const ca = P.caixa(P.vertexs(q)),
+                cb = P.caixa(P.vertexs(b));
+            P.mou(q, cb.x0 - ca.x0, cb.y0 - ca.y0);
+            return P.iguals([q], [b]);
+        });
+    for (const { t } of amb) {
+        const m = t.muntar;
+        ok(
+            `${t.id}: tots els camps`,
+            ['consigna', 'caixa', 'contorn', 'peces', 'objectius', 'solucio', 'fet'].every(k => m[k])
+        );
+        const [x0, y0, x1, y1] = m.caixa;
+        const ini = peces(m.peces),
+            sol = peces(m.solucio);
+        ok(
+            `${t.id}: les peces de sortida són dins de la caixa i a la xarxa`,
+            ini.every(p => {
+                const c = P.caixa(P.vertexs(p));
+                return c.x0 >= x0 && c.y0 >= y0 && c.x1 <= x1 && c.y1 <= y1 && aXarxa(p);
+            })
+        );
+        eq(`${t.id}: a la sortida cap peça no se'n solapa cap altra`, P.solapades(ini).join(' '), '');
+        ok(`${t.id}: a la sortida no està resolt`, !m.objectius.some(o => P.compara(ini, o).exacte));
+        ok(
+            `${t.id}: la solució omple exactament un objectiu`,
+            m.objectius.some(o => P.compara(sol, o).exacte)
+        );
+        eq(`${t.id}: tantes peces a la solució com a la sortida`, sol.length, ini.length);
+        ok(
+            `${t.id}: cada peça de la solució és la seva de sortida girada i traslladada (sense mirall)`,
+            ini.every((p, i) => congruent(p, sol[i]) && aXarxa(sol[i]))
+        );
+        const area = ini.reduce((s, p) => s + P.area(p.forma), 0);
+        ok(
+            `${t.id}: l'àrea de les peces és la de cada objectiu (${area})`,
+            m.objectius.every(o => Math.abs(o.reduce((s, q) => s + P.area(q), 0) - area) < 1e-9)
+        );
+        ok(
+            `${t.id}: classes de color conegudes`,
+            m.peces.every((p, i) => ['a', 'b', 'c', 'd'].includes(p.classe) && m.solucio[i].classe === p.classe)
+        );
+    }
 }
 
 finish('TEOREMES');

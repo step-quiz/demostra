@@ -2,8 +2,8 @@
  * ============================================================================
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: data/teoremes/diferencia-quadrats.js
- * ROL: Teorema «Suma per diferència»: enunciat, Veure (figura i panells), Ordenar (línies,
- *      dependències, trampes), Escriure (guió) i pistes.
+ * ROL: Teorema «Suma per diferència»: enunciat, Veure (figura i panells), Munta-ho (peces),
+ *      Ordenar (línies, dependències, trampes), Escriure (guió) i pistes.
  * ARQUITECTURA: Dades. Al navegador s'afegeix a window.DEMOSTRA; amb Node,
  *      s'exporta. Text amb fórmules entre $…$ (KaTeX). Revisió matemàtica:
  *      docs/REVISIO.md.
@@ -47,6 +47,70 @@
                 text: 'Surt un rectangle de $(a+b) \\times (a-b)$: $a^2 - b^2 = (a+b)(a-b)$.',
             },
         ],
+    },
+    muntar: {
+        consigna:
+            'Les dues peces fan $a^2 - b^2$ (aquí $a = 5$ i $b = 2$): el quadrat de costat $a$ sense el quadradet $b^2$ de la cantonada. Mou-ne una perquè facin el rectangle de base $a + b$ i altura $a - b$.',
+        caixa: [0, 0, 8, 6],
+        contorn: [
+            [
+                [0, 0],
+                [7, 0],
+                [7, 3],
+                [0, 3],
+            ],
+        ],
+        peces: [
+            {
+                forma: [
+                    [0, 0],
+                    [5, 0],
+                    [5, 3],
+                    [0, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [0, 3],
+                    [3, 3],
+                    [3, 5],
+                    [0, 5],
+                ],
+                classe: 'c',
+            },
+        ],
+        objectius: [
+            [
+                [
+                    [0, 0],
+                    [7, 0],
+                    [7, 3],
+                    [0, 3],
+                ],
+            ],
+        ],
+        solucio: [
+            {
+                forma: [
+                    [0, 0],
+                    [5, 0],
+                    [5, 3],
+                    [0, 3],
+                ],
+                classe: 'a',
+            },
+            {
+                forma: [
+                    [5, 0],
+                    [7, 0],
+                    [7, 3],
+                    [5, 3],
+                ],
+                classe: 'c',
+            },
+        ],
+        fet: 'El mateix tros de pla és $a^2 - b^2$ i és $(a + b)(a - b)$.',
     },
     ordenar: {
         tipus: 'directa',

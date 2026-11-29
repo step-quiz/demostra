@@ -61,7 +61,7 @@ for n in nivells:
     comprova(f'| {n} |' in readme, f'README.md: falta el nivell {n} a la taula')
 for c in re.findall(r"'(\dESO|\dBAT)'", re.search(r'ordreCursos: \[([^\]]*)\]', textos).group(1)):
     comprova(f'`{c}`' in readme, f'README.md: falta el curs `{c}` a les adreces')
-for f in ('js/ui/comu.js', 'js/ui/teorema.js'):
+for f in ('js/ui/comu.js', 'js/ui/teorema.js', 'js/ui/muntar.js'):
     for clau in re.findall(r"'(demostra:v1:\w+)'", llegeix(f)):
         comprova(f'`{clau}`' in readme, f'README.md: falta la clau `{clau}`')
 

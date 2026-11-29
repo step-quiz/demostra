@@ -2,8 +2,8 @@
  * ============================================================================
  * PROJECTE: demostra (Step Quiz, vanilla JS)
  * FITXER: data/teoremes/senars.js
- * ROL: Teorema «La suma dels senars»: enunciat, Veure (figura i panells), Ordenar (línies,
- *      dependències, trampes), Escriure (guió) i pistes.
+ * ROL: Teorema «La suma dels senars»: enunciat, Veure (figura i panells), Munta-ho (peces),
+ *      Ordenar (línies, dependències, trampes), Escriure (guió) i pistes.
  * ARQUITECTURA: Dades. Al navegador s'afegeix a window.DEMOSTRA; amb Node,
  *      s'exporta. Text amb fórmules entre $…$ (KaTeX). Revisió matemàtica:
  *      docs/REVISIO.md.
@@ -47,6 +47,96 @@
                 text: 'Amb $n$ L tenim un quadrat de $n \\times n$: $1 + 3 + \\dots + (2n-1) = n^2$.',
             },
         ],
+    },
+    muntar: {
+        consigna:
+            'Fes un quadrat de $4 \\times 4$ amb aquestes quatre L de $1$, $3$, $5$ i $7$ quadrets. N’hauràs de girar alguna.',
+        caixa: [0, 0, 9, 8],
+        contorn: [
+            [
+                [0, 0],
+                [4, 0],
+                [4, 4],
+                [0, 4],
+            ],
+        ],
+        peces: [
+            {
+                cel: [
+                    [5, 0],
+                    [6, 0],
+                    [7, 0],
+                    [8, 0],
+                    [5, 1],
+                    [5, 2],
+                    [5, 3],
+                ],
+                classe: 'd',
+            },
+            {
+                cel: [
+                    [0, 5],
+                    [0, 6],
+                    [0, 7],
+                    [1, 7],
+                    [2, 7],
+                ],
+                classe: 'c',
+            },
+            {
+                cel: [
+                    [5, 5],
+                    [6, 5],
+                    [6, 6],
+                ],
+                classe: 'b',
+            },
+            { cel: [[8, 6]], classe: 'a' },
+        ],
+        objectius: [
+            [
+                [
+                    [0, 0],
+                    [4, 0],
+                    [4, 4],
+                    [0, 4],
+                ],
+            ],
+        ],
+        solucio: [
+            {
+                cel: [
+                    [3, 0],
+                    [3, 1],
+                    [3, 2],
+                    [0, 3],
+                    [1, 3],
+                    [2, 3],
+                    [3, 3],
+                ],
+                classe: 'd',
+            },
+            {
+                cel: [
+                    [2, 0],
+                    [2, 1],
+                    [0, 2],
+                    [1, 2],
+                    [2, 2],
+                ],
+                classe: 'c',
+            },
+            {
+                cel: [
+                    [1, 0],
+                    [0, 1],
+                    [1, 1],
+                ],
+                classe: 'b',
+            },
+            { cel: [[0, 0]], classe: 'a' },
+        ],
+        fet: 'Cada L abraça el quadrat anterior: $1 + 3 + 5 + 7 = 4^2$. Amb $n$ L, un quadrat de $n \\times n$.',
     },
     ordenar: {
         tipus: 'directa',

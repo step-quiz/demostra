@@ -7,7 +7,8 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="vendor/katex-0.16.11/katex.min.css">
     <link rel="stylesheet" href="css/tokens.css?v=e3191254">
-    <link rel="stylesheet" href="css/demostra.css?v=57f9408a">
+    <link rel="stylesheet" href="css/peces.css?v=1bf4f240">
+    <link rel="stylesheet" href="css/demostra.css?v=b4deda41">
 </head>
 <body>
     <header class="capcalera">
@@ -24,6 +25,7 @@
 
         <div class="pestanyes" role="tablist" aria-label="Esglaons" id="pestanyes">
             <button type="button" class="pestanya" role="tab" id="tab-veure" aria-controls="veure" data-esglao="veure">1. Veure</button>
+            <button type="button" class="pestanya" role="tab" id="tab-muntar" aria-controls="muntar" data-esglao="muntar" hidden>2. Munta-ho</button>
             <button type="button" class="pestanya" role="tab" id="tab-ordenar" aria-controls="ordenar" data-esglao="ordenar">2. Ordenar</button>
             <button type="button" class="pestanya" role="tab" id="tab-escriure" aria-controls="escriure" data-esglao="escriure">3. Escriure</button>
         </div>
@@ -54,6 +56,22 @@
                     <p class="credit" id="credit"></p>
                 </div>
             </div>
+        </section>
+
+        <section class="panell" id="muntar" role="tabpanel" aria-labelledby="tab-muntar" hidden>
+            <p class="instruccio" id="consigna-muntar"></p>
+            <div class="marc-figura marc-peces">
+                <svg id="taulell" class="taulell" role="application" aria-labelledby="consigna-muntar" aria-describedby="teclat-muntar"></svg>
+            </div>
+            <div class="accions">
+                <button type="button" class="btn" id="btn-desfes"></button>
+                <button type="button" class="btn" id="btn-refes"></button>
+                <button type="button" class="btn" id="btn-comenca"></button>
+                <button type="button" class="btn" id="btn-mostra"></button>
+            </div>
+            <div id="fet-muntar" class="feedback" aria-live="polite"></div>
+            <div class="accions" id="accions-muntar"></div>
+            <p class="nota" id="teclat-muntar"></p>
         </section>
 
         <section class="panell" id="ordenar" role="tabpanel" aria-labelledby="tab-ordenar" hidden>
@@ -110,12 +128,12 @@
 
     <script src="vendor/katex-0.16.11/katex.min.js"></script>
     <script src="data/teoremes/angles-triangle.js?v=1f340a68"></script>
-    <script src="data/teoremes/pitagores.js?v=143690d3"></script>
-    <script src="data/teoremes/senars.js?v=a340ad0c"></script>
-    <script src="data/teoremes/gauss.js?v=eb2667ae"></script>
-    <script src="data/teoremes/quadrat-suma.js?v=dda1e6fa"></script>
+    <script src="data/teoremes/pitagores.js?v=a8db66c5"></script>
+    <script src="data/teoremes/senars.js?v=0e058be4"></script>
+    <script src="data/teoremes/gauss.js?v=d9e90436"></script>
+    <script src="data/teoremes/quadrat-suma.js?v=04b08b85"></script>
     <script src="data/teoremes/quadrat-diferencia.js?v=989183a5"></script>
-    <script src="data/teoremes/diferencia-quadrats.js?v=39509fe3"></script>
+    <script src="data/teoremes/diferencia-quadrats.js?v=cfbce27c"></script>
     <script src="data/teoremes/parell.js?v=0a163e1a"></script>
     <script src="data/teoremes/arrel-de-2.js?v=8f0b3321"></script>
     <script src="data/teoremes/infinits-primers.js?v=20a49572"></script>
@@ -129,9 +147,13 @@
     <script src="js/motor/text.js?v=3504051f"></script>
     <script src="js/motor/blocs.js?v=5ac4ac72"></script>
     <script src="js/motor/figures.js?v=ce8a50f5"></script>
-    <script src="js/ui/textos.js?v=83637620"></script>
-    <script src="js/ui/comu.js?v=3c05509c"></script>
+    <script src="js/motor/peces.js?v=494ce058"></script>
+    <script src="js/ui/textos.js?v=eb4d69e1"></script>
+    <script src="js/ui/comu.js?v=48154781"></script>
+    <script src="js/ui/gest.js?v=292389d9"></script>
+    <script src="js/ui/peces-svg.js?v=495a0f7c"></script>
     <script src="js/ui/ordenar.js?v=2d095d3c"></script>
-    <script src="js/ui/teorema.js?v=c05ec20e"></script>
+    <script src="js/ui/muntar.js?v=aae02eae"></script>
+    <script src="js/ui/teorema.js?v=49a70b16"></script>
 </body>
 </html>
